@@ -1,0 +1,4 @@
+"NSLocalNetworkUsageDescription" = "Tap2V 通过局域网与您配对的设备同步剪贴板历史。";
+"NSPasteboardUsageDescription" = "Tap2V 将复制的内容存入本机历史记录。您可以在菜单栏暂停监控。";
+"NSAccessibilityUsageDescription" = "Tap2V 需要辅助功能权限才能把所选内容直接粘贴到上一个应用。";
+"NSFocusStatusUsageDescription" = "允许 Tap2V 在您启用专注模式时自动静音剪贴板提示音。";

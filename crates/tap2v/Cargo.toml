@@ -1,0 +1,63 @@
+[package]
+name = "tap2v"
+version.workspace = true
+edition.workspace = true
+
+[lib]
+path = "src/android.rs"
+crate-type = ["cdylib"]
+test = false
+doctest = false
+
+[features]
+qa = []
+# GPUI offscreen readback and fixture screenshots, never shipped.
+metal-qa = ["qa", "gpui_platform/test-support"]
+d3d-qa = ["qa", "gpui_platform/test-support"]
+default = ["runtime-shaders"]
+runtime-shaders = ["gpui_platform/runtime_shaders"]
+
+[dependencies]
+tap2v-core.workspace = true
+tap2v-sync.workspace = true
+gpui.workspace = true
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+base64.workspace = true
+unicode-segmentation = "1.13"
+
+[target.'cfg(not(target_os="android"))'.dependencies]
+gpui_platform.workspace = true
+
+[target.'cfg(target_os = "ios")'.dependencies]
+gpui_ios = { package = "gpui-fast-ios", version = "=0.1.24" }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+libc = "0.2"
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[target.'cfg(target_os="android")'.dependencies]
+raw-window-handle = "0.6"
+jni-sys = "0.3"
+uuid = "1"
+futures = "0.3"
+
+[build-dependencies]
+cc = "1"
+embed-resource = "3.0"
+
+[target.'cfg(target_os = "windows")'.dependencies]
+windows = { version = "0.62.2", features = [
+    "Win32_System_Com", "Win32_UI_Shell", "Win32_System_WinRT",
+    "ApplicationModel_DataTransfer", "Storage_Streams",
+] }
+windows-collections = "0.3"
+windows-sys = { version = "0.61.2", features = [
+    "Win32_Foundation", "Win32_UI_WindowsAndMessaging", "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_Shell", "Win32_UI_Controls_Dialogs", "Win32_System_LibraryLoader",
+    "Win32_System_DataExchange", "Win32_System_Memory", "Win32_System_Threading",
+    "Win32_System_Registry", "Win32_System_Diagnostics_Debug", "Win32_Graphics_Gdi", "Win32_Graphics_GdiPlus", "Win32_Security", "Win32_System_Com",
+] }

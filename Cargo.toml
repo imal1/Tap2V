@@ -1,0 +1,46 @@
+[workspace]
+members = ["crates/core", "crates/sync", "crates/tap2v", "crates/extensions"]
+resolver = "3"
+
+[workspace.package]
+edition = "2024"
+version = "0.1.0"
+
+[workspace.dependencies]
+tap2v-core = { path = "crates/core" }
+tap2v-sync = { path = "crates/sync" }
+anyhow = "1.0"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1.0"
+base64 = "0.22"
+sha2 = "0.10"
+getrandom = "0.3"
+tempfile = "3.22"
+gpui = { package = "gpui-fast", version = "=0.1.24", default-features = false, features = ["font-kit"] }
+gpui_platform = { package = "gpui-fast-platform", version = "=0.1.24", default-features = false, features = ["multithreaded","font-kit"] }
+
+[profile.release]
+opt-level = "z"
+codegen-units = 1
+lto = "fat"
+strip = "symbols"
+panic = "abort"
+
+[profile.release.package.tap2v-core]
+opt-level = 3
+
+[profile.release.package.tap2v]
+opt-level = 2
+
+[profile.dev]
+debug = 0
+
+# Keyboard and share extensions are separate Mach-O images on iOS.
+[profile.mobile]
+inherits = "release"
+
+[profile.mobile.package.tap2v]
+opt-level = 2
+
+[profile.mobile.package.tap2v-core]
+opt-level = 3

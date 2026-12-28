@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundlePackageType</key><string>APPL</string>
+    <key>CFBundleIdentifier</key><string>app.tap2v.mac</string>
+    <key>CFBundleDevelopmentRegion</key><string>en</string>
+    <key>CFBundleLocalizations</key><array><string>en</string><string>zh-Hans</string></array>
+    <key>CFBundleName</key><string>Tap2V</string>
+    <key>CFBundleDisplayName</key><string>Tap2V</string>
+    <key>CFBundleExecutable</key><string>Tap2V</string>
+    <key>CFBundleIconFile</key><string>Tap2V.icns</string>
+    <key>CFBundleShortVersionString</key><string>0.1.0</string>
+    <key>CFBundleVersion</key><string>1</string>
+    <key>LSMinimumSystemVersion</key><string>14.6</string>
+    <key>LSUIElement</key><true/>
+    <key>NSHighResolutionCapable</key><true/>
+    <key>NSPrincipalClass</key><string>NSApplication</string>
+    <key>NSLocalNetworkUsageDescription</key><string>Tap2V syncs clipboard items with devices you choose to pair on your local network.</string>
+    <key>NSPasteboardUsageDescription</key><string>Tap2V saves copied items to your local history. You can pause capture in the menu bar.</string>
+    <key>NSFocusStatusUsageDescription</key><string>Tap2V uses your Focus status to silence clipboard sounds while you are focused.</string>
+    <key>NSAccessibilityUsageDescription</key><string>Paste a selected item directly into the previous application.</string>
+    <key>CFBundleURLTypes</key><array><dict>
+        <key>CFBundleURLName</key><string>app.tap2v.item</string>
+        <key>CFBundleURLSchemes</key><array><string>tap2v</string></array>
+        <key>CFBundleTypeRole</key><string>Viewer</string>
+    </dict></array>
+</dict>
+</plist>

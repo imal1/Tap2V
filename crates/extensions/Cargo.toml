@@ -1,6 +1,7 @@
 [package]
 name = "tap2v-extensions"
 edition.workspace = true
+license-file.workspace = true
 version.workspace = true
 
 [lib]

@@ -1,6 +1,7 @@
 [package]
 name = "tap2v-sync"
 edition.workspace = true
+license-file.workspace = true
 version.workspace = true
 
 [features]

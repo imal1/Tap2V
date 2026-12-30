@@ -40,12 +40,12 @@ def digest(path):
 
 def source_files():
     roots = ["crates", "packaging", "scripts", "docs", ".cargo", ".gitignore",
-             "Cargo.toml", "Cargo.lock", "rust-toolchain.toml", "README.md"]
+             "Cargo.toml", "Cargo.lock", "rust-toolchain.toml", "README.md", "LICENSE"]
     names = sp.check_output(["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard",
                              "--", *roots], cwd=ROOT)
     files = [ROOT / name for name in sorted(set(names.decode().rstrip("\0").split("\0")))]
     for path in files:
-        require(path.suffix in EXTENSIONS or path.name == ".gitignore", f"unexpected source: {path}")
+        require(path.suffix in EXTENSIONS or path.name in {".gitignore", "LICENSE"}, f"unexpected source: {path}")
     require(all(any(path.relative_to(ROOT).parts[0] == name for path in files) for name in roots),
             "missing source directory or manifest")
     return files

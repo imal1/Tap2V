@@ -76,3 +76,7 @@ macOS 默认目录为 `~/Library/Application Support/Tap2V`，Windows 为 `%LOCA
 **iCloud**　需要带 Tap2V 专用 iCloud 容器权限的签名。首台设备开启前先妥善保存恢复密钥，其他设备在开启前输入原密钥。私有容器中保存经 XChaCha20-Poly1305 加密的记录。密钥错误、账号变更或已初始化容器的校验文件消失时，会阻止继续上传。请先检查账号及 iCloud 状态，再决定是否重新同步。重新同步可能向已清空的容器重新上传本机历史。
 
 本地开发签名只用于验证打包和本机运行。正式分发、跨设备网络和云服务的验收条件见 [验证说明](docs/VALIDATION.md)。
+
+## 许可证
+
+Tap2V 的原创代码采用 [MITNC-1.1（No Capture）](LICENSE)。第三方组件保留各自的许可证。

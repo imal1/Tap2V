@@ -79,4 +79,4 @@ macOS 默认目录为 `~/Library/Application Support/Tap2V`，Windows 为 `%LOCA
 
 ## 许可证
 
-Tap2V 的原创代码采用 [MITNC-1.1（No Capture）](LICENSE)。第三方组件保留各自的许可证。
+Tap2V 的原创代码采用 [MITNC-1.0（MIT + NO CLAUDE）](LICENSE)。第三方组件保留各自的许可证。
